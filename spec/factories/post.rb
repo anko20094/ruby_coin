@@ -9,7 +9,7 @@ FactoryBot.define do
     description_uk { "<p>#{Faker::Lorem.sentence}</p>" }
     description_en { "<p>#{Faker::Lorem.sentence}</p>" }
     photo do
-      Rack::Test::UploadedFile.new(File.open(Rails.root.join('spec', 'fixtures', 'files', 'test_image.png')))
+      Rack::Test::UploadedFile.new(Rails.root.join(RSpec.configuration.file_fixture_path, 'test_image.png'))
     end
     status { :active }
     main_post { false }
