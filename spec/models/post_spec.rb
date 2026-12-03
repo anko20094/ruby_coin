@@ -35,8 +35,7 @@ RSpec.describe Post do
     end
 
     it 'uploads a photo successfully' do
-      image_path = Rails.root.join('spec', 'fixtures', 'files', 'test_image.png')
-      post.update(photo: fixture_file_upload(image_path, 'image/png'))
+      post.update(photo: fixture_file_upload('test_image.png', 'image/png'))
       expect(post.photo).to be_present
     end
   end

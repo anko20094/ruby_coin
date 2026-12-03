@@ -10,7 +10,9 @@ set :branch,      'master'
 set :user,        'root'
 
 set :deploy_to, "/home/#{fetch(:user)}/apps/#{fetch(:application)}"
-set :ssh_options, { forward_agent: true, user: fetch(:user), keys: %w[~/.ssh/id_rsa.pub] }
+set :ssh_options,  {
+  forward_agent: true, user: fetch(:user), keys: %w[~/.ssh/id_rsa.pub], known_hosts: Net::SSH::KnownHosts
+}
 set :pty,          true
 set :use_sudo,     false
 set :stage,        :production
@@ -21,7 +23,7 @@ set :deploy_via,   :remote_cache
 # RBENV CONFIG
 # ------------------------------
 set :rbenv_type, :user
-set :rbenv_ruby, '3.4.9'
+set :rbenv_ruby, '4.0.10'
 set :rbenv_path, '/root/.rbenv'
 set :rbenv_roles, :all
 set :rbenv_map_bins, %w[rake gem bundle ruby rails]

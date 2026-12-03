@@ -14,7 +14,7 @@ Where this file and the code disagree, the code wins. The decisions in force are
 
 | Layer | Technology | Where it is set |
 | :--- | :--- | :--- |
-| Language | Ruby 3.4.9 | `.ruby-version`, `Gemfile` |
+| Language | Ruby 4.0.10 | `.ruby-version`, `Gemfile` |
 | Framework | Rails 8.1 monolith on `rails/all`; Active Storage and Action Text are in use | `Gemfile`, `config/application.rb` |
 | Database | PostgreSQL; CI runs 14.10 | `config/database.yml.example` (copy to the git-ignored `config/database.yml`) |
 | Node.js | 20.19 or newer (`sass` requires it); CI runs Node 22 (LTS) | `ci.yml` |
@@ -113,7 +113,7 @@ Where this file and the code disagree, the code wins. The decisions in force are
 
 * **`.github/workflows/ci.yml`**, on every pull request and on pushes to `master`. Three jobs in parallel:
   `lint` (RuboCop, Fasterer, bundler-audit); `test` (PostgreSQL 14.10 on tmpfs, Node 22 with the Yarn
-  cache, Ruby 3.4.9, ImageMagick, `yarn install`, `rails assets:precompile`, `db:create db:schema:load`,
+  cache, Ruby 4.0.10, ImageMagick, `yarn install`, `rails assets:precompile`, `db:create db:schema:load`,
   `bundle exec rspec`); and `migrations`, which migrates an empty database and fails if `db/schema.rb`
   comes out different from the committed one.
 * **`.github/workflows/claude-review.yml`**: a pull-request comment that says `review` starts an automated

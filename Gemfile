@@ -3,7 +3,7 @@
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '3.4.9'
+ruby '4.0.10'
 
 gem 'after_party'
 gem 'ahoy_matey', '~> 5.4', '>= 5.4.1'
@@ -14,15 +14,16 @@ gem 'cssbundling-rails'
 gem 'devise'
 gem 'friendly_id', '~> 5.6'
 gem 'httparty'
-gem 'image_processing', '~> 1.14'
+gem 'image_processing', '~> 2.2'
 gem 'jsbundling-rails'
+gem 'mini_magick', '~> 5.4'
 gem 'mobility', '~> 1.3'
 gem 'nokogiri'
-gem 'pagy', '~> 43.2'
-gem 'pg', '~> 1.6', '>= 1.6.2'
+gem 'pagy', '~> 43.8'
+gem 'pg', '~> 1.7'
 gem 'pg_search', '~> 2.3', '>= 2.3.7'
 gem 'propshaft'
-gem 'puma', '~> 8.0'
+gem 'puma', '~> 8.1'
 gem 'pundit', '~> 2.5', '>= 2.5.2'
 gem 'pundit-matchers', '~> 4.0'
 gem 'rack-attack', '~> 6.7'
@@ -48,7 +49,7 @@ end
 group :development do
   gem 'factory_bot_rails', '~> 6.5', '>= 6.5.1'
   gem 'lookbook'
-  gem 'overcommit', '~> 0.69.0'
+  gem 'overcommit', '~> 0.76.0'
   gem 'pry-rails'
   gem 'rubocop-factory_bot', require: false
   gem 'rubocop-faker', require: false
@@ -68,6 +69,6 @@ end
 group :test do
   gem 'capybara'
   gem 'shoulda-matchers'
-  gem 'vcr', '~> 6.3'
-  gem 'webmock', '~> 3.26'
+  gem 'vcr', '~> 6.4'
+  gem 'webmock', '~> 4.1'
 end
