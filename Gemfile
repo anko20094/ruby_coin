@@ -70,5 +70,5 @@ group :test do
   gem 'capybara'
   gem 'shoulda-matchers'
   gem 'vcr', '~> 6.4'
-  gem 'webmock', '~> 4.0'
+  gem 'webmock', '~> 4.1'
 end
