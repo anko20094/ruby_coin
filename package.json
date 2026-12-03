@@ -15,5 +15,8 @@
     "build:css:dev": "node bin/build_css.mjs",
     "build:tinymce": "node bin/copy_tinymce.mjs"
   },
-  "packageManager": "yarn@4.19.0"
+  "packageManager": "yarn@4.19.0",
+  "resolutions": {
+    "tar": "^8.0.5"
+  }
 }
