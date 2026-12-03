@@ -65,7 +65,7 @@ describe 'the admin post screens', type: :request do
 
       it 'writes the fields the editor sends and ignores the ones it does not own' do
         tags = create_list(:tag, 2)
-        photo = Rack::Test::UploadedFile.new(Rails.root.join('spec', 'fixtures', 'files', 'pixel.png'), 'image/png')
+        photo = fixture_file_upload('pixel.png', 'image/png')
         old_photo = test_post.photo.identifier
 
         patch management_post_path(test_post, locale: 'uk'), params: {

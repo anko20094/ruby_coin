@@ -16,7 +16,7 @@ Where a doc and the code disagree, the code wins.
 
 ## Requirements
 
-* Ruby 3.4.9 (`.ruby-version`)
+* Ruby 4.0.10 (`.ruby-version`)
 * PostgreSQL 14 or newer (CI runs 14.10)
 * Node.js 20.19 or newer (`sass` needs it; CI runs 22 LTS) and Yarn 4 — the release is pinned in
   `.yarn/releases` and `package.json`, so a global `yarn` of any version runs the right one
