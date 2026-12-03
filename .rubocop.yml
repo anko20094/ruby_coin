@@ -294,4 +294,4 @@ AllCops:
     - 'config/deploy.rb'
     - 'config/puma.rb'
     - 'config/locales/**/*'
-  TargetRubyVersion: 3.4.9
+  TargetRubyVersion: 4.0
