@@ -35,17 +35,11 @@ cases:
       - "RSpec · Vitest · Playwright"
     metrics:
       - value:
-          en: "290"
-          uk: "290"
-        label:
-          en: "pull requests merged in four months — the most on the team"
-          uk: "злитих pull request’ів за чотири місяці — найбільше в команді"
-      - value:
           en: "42%"
           uk: "42 %"
         label:
-          en: "of the mainline commits — 683 of 1,615"
-          uk: "комітів основної гілки — 683 із 1 615"
+          en: "of the mainline commits are mine — the most on a team of seven"
+          uk: "комітів основної гілки — мої, найбільше в команді із семи"
       - value:
           en: "2,137 → 8"
           uk: "2 137 → 8"
@@ -58,6 +52,12 @@ cases:
         label:
           en: "the rotation calculation, rewritten as one query"
           uk: "розрахунок ротацій, переписаний одним запитом"
+      - value:
+          en: "243 → 70 ms"
+          uk: "243 → 70 мс"
+        label:
+          en: "a click in the monthly grid after the redesign"
+          uk: "клік у місячній сітці після редизайну"
     plain:
       heading:
         en: "A staffing table in a spreadsheet, and every document typed again by hand"
@@ -161,8 +161,8 @@ cases:
           en: "90+"
           uk: "90+"
         label:
-          en: "feature pull requests among the 290"
-          uk: "pull request’ів із новими функціями серед 290"
+          en: "feature pull requests in four months"
+          uk: "pull request’ів із новими функціями за чотири місяці"
     scope_note:
       en: "<b>Stated plainly:</b> this is a defense project, so there is no organization name, no screenshot and no production figure here — only the engineering, counted in git and pull requests as of December 2026. The project is older than my part in it: it began in November 2024, and these numbers cover the four months since August 2026."
       uk: "<b>Скажемо прямо:</b> це оборонний проєкт, тому тут немає назви організації, скриншотів і цифр із продакшну — лише інженерна робота, порахована в git і pull request’ах станом на грудень 2026. Проєкт старший за мою участь: його почали в листопаді 2024, а ці цифри охоплюють чотири місяці з серпня 2026."
