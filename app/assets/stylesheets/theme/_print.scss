@@ -231,7 +231,7 @@
     font-size: 8pt;
   }
 
-  .pf-career__entry { padding: 8pt 0; }
+  .pf-career__entry { padding: 6pt 0; }
 
   .pf-career__org { font-size: 15pt; }
 
@@ -241,7 +241,11 @@
   .pf-career__note,
   .pf-career__when { font-size: 8.5pt; }
 
-  .pf-career__body { margin-top: 4pt; }
+  .pf-career__body {
+    max-width: none;
+    margin-top: 3pt;
+    line-height: 1.42;
+  }
 
   .pf-career__cases { margin-top: 5pt; }
 

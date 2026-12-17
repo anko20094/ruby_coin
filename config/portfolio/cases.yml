@@ -65,13 +65,17 @@ cases:
       body:
         - en: "A large organization runs on records: who holds which position, who is where today, what was issued to whom. Kept in spreadsheets, each of those answers is a file somebody updates by hand — and every daily document is typed again from it, with the same names and the same numbers."
           uk: "Велика організація тримається на обліку: хто на якій посаді, хто де сьогодні, що кому видано. У таблицях кожна така відповідь — це файл, який хтось оновлює руками, а кожен щоденний документ набирають із нього заново, з тими самими прізвищами й тими самими номерами."
-        - en: "This system keeps the staff structure, the people, their positions and statuses and the property in one database, and <b>produces the daily documents and reports from that same data as finished DOCX, PDF and XLSX files.</b> The project began in November 2024 for one unit. I joined in August 2026 and in four months became its top contributor."
-          uk: "Ця система тримає штат, людей, їхні посади й статуси та майно в одній базі й <b>формує щоденні документи та рапорти з тих самих даних готовими файлами DOCX, PDF і XLSX.</b> Проєкт почали в листопаді 2024 для одного підрозділу. Я приєднався в серпні 2026 і за чотири місяці став автором найбільшого внеску."
+        - en: "This system keeps the staff structure, the people, their positions and statuses and the property in one database, and <b>produces the daily documents and reports from that same data as finished DOCX, PDF and XLSX files.</b> The project began in November 2024 for one unit. I joined in August 2026 and in four months became its top contributor: <b>rebuilt the whole interface, shipped more than ninety features and stood the system up for a unit from the bare server to the first documents.</b>"
+          uk: "Ця система тримає штат, людей, їхні посади й статуси та майно в одній базі й <b>формує щоденні документи та рапорти з тих самих даних готовими файлами DOCX, PDF і XLSX.</b> Проєкт почали в листопаді 2024 для одного підрозділу. Я приєднався в серпні 2026 і за чотири місяці став автором найбільшого внеску: <b>повністю переробив інтерфейс, додав понад дев’яносто функцій і розгорнув систему для підрозділу від порожнього сервера до перших документів.</b>"
         - en: "<b>The part that changes the most.</b> It is no longer one unit’s application. Everything that names the unit — its details, its reference lists, its letterhead — moved out of the code and into the database, so <b>the same codebase now installs as a separate copy for any unit</b>, with a deploy template and a runbook."
           uk: "<b>Те, що змінює найбільше.</b> Це вже не застосунок одного підрозділу. Усе, що називає підрозділ, — реквізити, довідники, бланк — переїхало з коду в базу, тож <b>та сама кодова база тепер ставиться окремою копією для будь-якого підрозділу</b>, із шаблоном деплою та інструкцією."
     mine:
       - en: "<b>One unit’s application into a template</b> — unit identity in the database, and a 162-commit fork brought back to mainline as a stack of 18 reviewed pull requests."
         uk: "<b>Із застосунку одного підрозділу — шаблон</b>: реквізити підрозділу в базі, а форк на 162 коміти повернуто в основну гілку стеком із 18 pull request’ів через рев’ю."
+      - en: "<b>The whole interface, rebuilt:</b> one responsive layout for phone, tablet and desktop, drawn as design boards first and reviewed screen by screen."
+        uk: "<b>Повністю перероблений інтерфейс:</b> один адаптивний макет під телефон, планшет і комп’ютер — спершу на дизайн-дошках, далі екран за екраном через рев’ю."
+      - en: "<b>Deployed for a unit end to end:</b> the server, the private network, backups and monitoring, the staffing data imported and the first documents issued from it."
+        uk: "<b>Розгортання для підрозділу від А до Я:</b> сервер, приватна мережа, бекапи й моніторинг, імпорт штатних даних і перші документи, сформовані з них."
       - en: "<b>Staffing import from XLSX:</b> revisions of the staff, layout profiles and a background job. An older file never overwrites edits made after it."
         uk: "<b>Імпорт штатки з XLSX:</b> редакції штату, профілі розкладки й фонова обробка. Старіший файл не затирає пізніших правок."
       - en: "<b>The report builder and the DOCX engine:</b> a document is filled in on the unit’s own letterhead and numbered within the year."
@@ -93,35 +97,47 @@ cases:
             en: "The application was written for one unit, with that unit’s name and reference lists in the code. <b>Unit identity now lives in the database</b>, and the work came back to mainline as <b>18 stacked pull requests</b> carrying 162 commits, each small enough to review. A new unit gets a deploy template and a runbook, not a branch to maintain."
             uk: "Застосунок писали для одного підрозділу, з його назвою й довідниками в коді. <b>Реквізити підрозділу тепер лежать у базі</b>, а робота повернулась в основну гілку <b>стеком із 18 pull request’ів</b> на 162 коміти — кожен достатньо малий, щоб його прочитати. Новий підрозділ отримує шаблон деплою та інструкцію, а не гілку, яку треба супроводжувати."
         - title:
+            en: "An interface rebuilt for three widths"
+            uk: "Інтерфейс, перероблений під три ширини"
+          body:
+            en: "The old pages were desktop tables. The second layout is <b>one shell and a set of shared patterns, responsive from phone to desktop</b>, and every section moved onto it; the design boards live in the repository beside the code. The property section alone was walked through <b>14 scenarios × 6 roles × 3 widths</b>, which gave 102 findings to fix. In the monthly grid a click on a cell went from 243 ms to 70."
+            uk: "Старі сторінки були таблицями під комп’ютер. Другий макет — це <b>одна оболонка й набір спільних патернів, адаптивних від телефона до комп’ютера</b>, і на нього переїхав кожен розділ; дизайн-дошки лежать у репозиторії поруч із кодом. Лише розділ майна пройдено за <b>14 сценаріями × 6 ролями × 3 ширинами</b> — 102 знахідки на виправлення. У місячній сітці клік по клітинці прискорився з 243 до 70 мс."
+        - title:
             en: "Staffing import in revisions"
             uk: "Імпорт штатки редакціями"
           body:
             en: "The staffing table arrives as a spreadsheet. The import reads it through a <b>layout profile</b>, runs as a background job and writes a <b>new revision of the staff</b> instead of editing in place — so an older file cannot overwrite what was changed after it."
             uk: "Штатка приходить таблицею. Імпорт читає її через <b>профіль розкладки</b>, працює фоновою задачею й записує <b>нову редакцію штату</b>, а не править наявну, — тож старіший файл не може затерти те, що змінили після нього."
         - title:
-            en: "Rotations in one query"
-            uk: "Ротації одним запитом"
+            en: "Queries, counted"
+            uk: "Запити, пораховані"
           body:
-            en: "The rotation calculation walked the records in Ruby. Rewritten as <b>one query with CTEs and window functions</b>, it went from 3.9 s to 0.3 s on the full data set."
-            uk: "Розрахунок ротацій обходив записи в Ruby. Переписаний <b>одним запитом із CTE та віконними функціями</b>, він прискорився з 3,9 до 0,3 с на повному наборі даних."
+            en: "The positions page ran <b>2,137 queries and took 7.4 s</b>; it runs 8 now. Another page went from about 3,000 queries to 6. The rotation calculation, rewritten as <b>one query with CTEs and window functions</b>, went from 3.9 s to 0.3 s, and a permission check over the people tree from 0.65 s to 20–50 ms. The JavaScript on a page went from <b>906 KB to 356 KB</b>: heavy widgets load lazily, and the bundler has a budget it fails on."
+            uk: "Сторінка посад робила <b>2 137 запитів і відкривалась 7,4 с</b>; тепер їх 8. Ще одна сторінка — з близько 3 000 запитів до 6. Розрахунок ротацій, переписаний <b>одним запитом із CTE та віконними функціями</b>, прискорився з 3,9 до 0,3 с, а перевірка прав по дереву людей — з 0,65 с до 20–50 мс. JavaScript на сторінці зменшився з <b>906 до 356 КБ</b>: важкі віджети вантажаться ліниво, а збирач має бюджет, на якому падає."
         - title:
-            en: "N+1, counted"
-            uk: "N+1, пораховані"
+            en: "God classes, taken apart"
+            uk: "God-класи, розібрані"
           body:
-            en: "The positions page ran <b>2,137 queries and took 7.4 s</b>; it runs 8 now. Another page went from about 3,000 queries to 6. The JavaScript on a page without heavy widgets went from <b>906 KB to 356 KB</b>: the widgets load lazily, and the bundler has a budget it fails on."
-            uk: "Сторінка посад робила <b>2 137 запитів і відкривалась 7,4 с</b>; тепер їх 8. Ще одна сторінка — з близько 3 000 запитів до 6. JavaScript на сторінці без важких віджетів зменшився з <b>906 до 356 КБ</b>: віджети вантажаться ліниво, а збирач має бюджет, на якому падає."
+            en: "Services and controllers that did everything gave up their work: <b>one service contract, one API envelope</b>, and query objects, presenters and form objects as layers of their own. Of the 679 services in the codebase 316 started as mine, and 92 of the 121 query objects."
+            uk: "Сервіси й контролери, які робили все, віддали свою роботу: <b>один контракт сервісу, один конверт API</b>, а query-об’єкти, презентери й форми стали окремими шарами. Із 679 сервісів у кодовій базі 316 почав я, і 92 зі 121 query-об’єкта."
         - title:
             en: "A ledger with double entry"
             uk: "Облік із подвійним записом"
           body:
-            en: "Property accounting, second version. Every movement is a <b>pair of postings written under a lock</b>, a mistake is reversed rather than edited, and a reconciliation proves that the balances agree with the postings."
-            uk: "Облік майна, друга версія. Кожен рух — це <b>пара проводок під блокуванням</b>, помилку сторнують, а не правлять, і звірка доводить, що залишки сходяться з проводками."
+            en: "Property accounting, second version. Every movement is a <b>pair of postings written under a lock</b>, a mistake is reversed rather than edited, a double move or write-off is refused, and a reconciliation proves that the balances agree with the postings."
+            uk: "Облік майна, друга версія. Кожен рух — це <b>пара проводок під блокуванням</b>, помилку сторнують, а не правлять, подвійне переміщення чи списання система не приймає, і звірка доводить, що залишки сходяться з проводками."
         - title:
-            en: "Security, upgrades, the server"
-            uk: "Безпека, оновлення, сервер"
+            en: "CI, tests and the written rules"
+            uk: "CI, тести й записані правила"
           body:
-            en: "Two rounds of security fixes. <b>Rails 8.0 → 8.1</b>, then 8.1.4.1 for the advisories — with the <code>CurrentAttributes</code> change that broke 242 specs fixed on the way. The production server is mine as well: set up from scratch, with backups and monitoring, reachable over a private network only."
-            uk: "Дві хвилі виправлень безпеки. <b>Rails 8.0 → 8.1</b>, далі 8.1.4.1 через безпекові оповіщення — із виправленням зміни в <code>CurrentAttributes</code>, яка поклала 242 специ. Продакшн-сервер теж мій: піднятий з нуля, з бекапами й моніторингом, доступний лише з приватної мережі."
+            en: "The pipeline runs the linters, Brakeman and a gem audit, then RSpec in parallel behind a <b>coverage gate of 90% of lines and 80% of branches</b>. A lint ratchet only lets the number of offences fall, and the build fails when a service or a job has no spec of its own. The coding rules, the invariants and the domain are written down — about 34,000 lines of documentation, where I am the most frequent author — so a person and an AI agent start from the same page."
+            uk: "Пайплайн проганяє лінтери, Brakeman і аудит гемів, далі RSpec паралельно за <b>порогом покриття 90 % рядків і 80 % гілок</b>. Лінт-храповик дозволяє кількості зауважень лише зменшуватись, а збірка падає, якщо сервіс чи джоба не має власної специ. Правила написання коду, інваріанти й предметну область записано — близько 34 000 рядків документації, де я найчастіший автор, — тож людина й AI-агент починають з однієї сторінки."
+        - title:
+            en: "Security, reliability, the server"
+            uk: "Безпека, надійність, сервер"
+          body:
+            en: "Two rounds of security fixes across access control and input handling. Writes that can race are locked, and the lock is checked inside the write. <b>Rails 8.0 → 8.1</b>, then 8.1.4.1 for the advisories — with the <code>CurrentAttributes</code> change that broke 242 specs fixed on the way. The production server is mine as well: set up from scratch, with full database backups and monitoring, reachable over a private network only."
+            uk: "Дві хвилі виправлень безпеки — у контролі доступу й обробці вводу. Записи, які можуть зіткнутися, йдуть під блокуванням, і блокування перевіряється всередині запису. <b>Rails 8.0 → 8.1</b>, далі 8.1.4.1 через безпекові оповіщення — із виправленням зміни в <code>CurrentAttributes</code>, яка поклала 242 специ. Продакшн-сервер теж мій: піднятий з нуля, з повними бекапами бази й моніторингом, доступний лише з приватної мережі."
     quality:
       - value:
           en: "12.8k"
@@ -130,23 +146,23 @@ cases:
           en: "RSpec examples, plus 4,450 Vitest tests"
           uk: "RSpec-прикладів і ще 4 450 тестів Vitest"
       - value:
+          en: "880"
+          uk: "880"
+        label:
+          en: "of the 1,592 spec files on mainline started as mine"
+          uk: "із 1 592 файлів тестів основної гілки почав я"
+      - value:
           en: "90%"
           uk: "90 %"
         label:
-          en: "line-coverage gate in CI"
-          uk: "поріг покриття рядків у CI"
+          en: "line-coverage gate in CI, 80% for branches"
+          uk: "поріг покриття рядків у CI, 80 % для гілок"
       - value:
-          en: "356 KB"
-          uk: "356 КБ"
+          en: "90+"
+          uk: "90+"
         label:
-          en: "of JavaScript on a page, down from 906"
-          uk: "JavaScript на сторінці замість 906"
-      - value:
-          en: "18"
-          uk: "18"
-        label:
-          en: "reviewed pull requests that carried the fork back"
-          uk: "pull request’ів через рев’ю, якими повернуто форк"
+          en: "feature pull requests among the 290"
+          uk: "pull request’ів із новими функціями серед 290"
     scope_note:
       en: "<b>Stated plainly:</b> this is a defense project, so there is no organization name, no screenshot and no production figure here — only the engineering, counted in git and pull requests as of December 2026. The project is older than my part in it: it began in November 2024, and these numbers cover the four months since August 2026."
       uk: "<b>Скажемо прямо:</b> це оборонний проєкт, тому тут немає назви організації, скриншотів і цифр із продакшну — лише інженерна робота, порахована в git і pull request’ах станом на грудень 2026. Проєкт старший за мою участь: його почали в листопаді 2024, а ці цифри охоплюють чотири місяці з серпня 2026."

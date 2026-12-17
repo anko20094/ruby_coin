@@ -21,10 +21,10 @@ contributions:
       role: { en: "Lead Rails Engineer", uk: "Провідний Rails-інженер" }
       period: { en: "2026–present", uk: "2026–дотепер" }
       did:
-        - en: "Turned one unit’s application into a template any unit can deploy."
-          uk: "Зробив із застосунку одного підрозділу шаблон, який розгортає будь-який підрозділ."
-        - en: "290 merged pull requests in four months: the import, the reports, the ledger, the server."
-          uk: "290 злитих pull request’ів за чотири місяці: імпорт, рапорти, облік майна, сервер."
+        - en: "Rebuilt the interface, made one unit’s application a template and deployed it for a unit end to end."
+          uk: "Переробив інтерфейс, зробив із застосунку одного підрозділу шаблон і розгорнув його для підрозділу від А до Я."
+        - en: "290 merged pull requests in four months: features, CI, the written rules, tests and security."
+          uk: "290 злитих pull request’ів за чотири місяці: функції, CI, записані правила, тести й безпека."
       outside:
         en: "The other six contributors are the organization’s own team — not people from this studio."
         uk: "Решта шість контриб’юторів — власна команда організації, не люди з цієї студії."
