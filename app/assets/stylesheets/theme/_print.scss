@@ -54,7 +54,7 @@
 
   .rc-pagehead__inner { display: block; }
 
-  // The band's screen padding below the last block is enough to push an empty page out.
+  // Screen padding under the last block is enough to push out an empty page.
   .cv-page__band { padding-bottom: 0; }
 
   .rc-pagehead__extra { margin-top: 6pt; }
@@ -175,8 +175,7 @@
   .pf-stack,
   .pf-strengths { break-inside: avoid; }
 
-  // The face beside the contacts, at passport size: the 280px portrait alone took a third of
-  // the first page.
+  // The face beside the contacts, at passport size.
   .split-aside {
     flex-flow: row wrap;
     align-items: flex-start;
@@ -193,8 +192,8 @@
 
   .split-aside .pf-updated { flex-basis: 100%; }
 
-  // Paper is as wide as a tablet, and the tablet layout stacks every figure under its row:
-  // seven projects ran to three pages. The desktop row, set smaller, keeps them on one.
+  // Paper is as wide as a tablet, where every figure stacks under its row. The desktop row,
+  // set smaller, keeps the list to one page.
   .cv-row {
     grid-template-columns: 24pt minmax(0, 1fr) 104pt;
     gap: 10pt;

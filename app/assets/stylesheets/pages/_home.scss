@@ -1,8 +1,8 @@
 @use '../theme/controls';
 @use '../theme/breakpoints' as bp;
 
-// The front page: a dark hero scene with the stone, then the journal on paper, the portfolio on
-// ink, the crew on paper, and the footer's call.
+// The front page: a dark hero scene with the stone, then the portfolio on ink, the journal and
+// the crew on paper, and the footer's call.
 
 // ── hero ──────────────────────────────────────────────────────────────────────
 .hm-hero {
@@ -295,9 +295,11 @@
 }
 
 // ── work ──────────────────────────────────────────────────────────────────────
+// Whole inside the section: it follows another ink scene, and a glow centred on the seam
+// would be cut along it.
 .hm-work__glow {
-  --glow-y: -300px;
-  --glow-h: 600px;
+  --glow-y: 0;
+  --glow-h: 640px;
 
   opacity: 0.45;
 }

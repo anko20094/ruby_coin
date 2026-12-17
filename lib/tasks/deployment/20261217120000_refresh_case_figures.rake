@@ -1,14 +1,7 @@
 # frozen_string_literal: true
 
-# The user counts the cases print, as production held them on 2026-12-13: WardyBot's users and chats,
-# and the users DNA's customers have in their bots. The table is the source of truth, so the figures
-# change where they live.
-#
-# The YAML beside this file holds, per case and column, the value the table holds now and the value
-# it should hold: config/portfolio/cases.yml before this commit against the file in it, column by
-# column. A column is replaced only while it still holds the earlier value: one the admin has edited
-# since is left alone and named in the output, for a person to merge by hand. A second run finds
-# nothing to do.
+# Replaces a case column only while it still holds the `from` value in the YAML beside this file;
+# one edited in the admin since is left alone and named in the output.
 namespace :after_party do
   desc 'Deployment task: refresh_case_figures'
   task refresh_case_figures: :environment do

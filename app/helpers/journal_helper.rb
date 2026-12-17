@@ -30,8 +30,8 @@ module JournalHelper
     Rouge::Formatters::HTML.new.format(lexer.new.lex(source)).html_safe # rubocop:disable Rails/OutputSafety -- Rouge escapes its input
   end
 
-  # The home page dates an entry only while the date is news. An older entry is a lesson that
-  # still holds, and a row of old dates under the hero read as a studio that had stopped.
+  # The home page dates an entry only while the date is news; an older one is a lesson that
+  # still holds, and its date is on its own page.
   def home_entry_date(post)
     post.created_at.strftime('%Y·%m·%d') if post.created_at > 1.year.ago
   end
