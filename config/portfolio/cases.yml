@@ -1,12 +1,157 @@
 # RubyCoin · /work portfolio content
-# Seven real projects. Bilingual: every translatable value is a { en:, uk: } pair.
+# Eight real projects. Bilingual: every translatable value is a { en:, uk: } pair.
 # Strings may contain inline <b>, <i> and <code> — render with a sanitiser that
 # allows exactly those three tags. No other HTML appears in this file.
-# Order in this file is display order. `mark` is the printed number (01..07).
+# Order in this file is display order. `mark` is the printed number (01..08).
 
 cases:
-  - slug: "intelligence"
+  - slug: "miltech"
     mark: "01"
+    own: false
+    year:
+      en: "2026–present"
+      uk: "2026–дотепер"
+    sector:
+      en: "miltech · Ukraine"
+      uk: "miltech · Україна"
+    status:
+      en: "defense · team of seven"
+      uk: "оборона · команда із семи"
+    title:
+      en: "Miltech · HR system"
+      uk: "Miltech · HR-система"
+    tagline:
+      en: "A defense organization keeps its staffing, its people and its daily paperwork in one system — and the documents come out of the same data, ready to sign."
+      uk: "Оборонна організація веде штат, людей і щоденні документи в одній системі — а документи формуються з тих самих даних, готові до підпису."
+    role:
+      en: "Lead Rails Engineer · top contributor on a team of seven"
+      uk: "Провідний Rails-інженер · найбільший внесок у команді із семи"
+    stack:
+      - "Rails 8.1 · Ruby 3.3"
+      - "PostgreSQL 17"
+      - "Solid Queue · Solid Cache"
+      - "Vue 3 · Bootstrap 5"
+      - "Kamal"
+      - "RSpec · Vitest · Playwright"
+    metrics:
+      - value:
+          en: "290"
+          uk: "290"
+        label:
+          en: "pull requests merged in four months — the most on the team"
+          uk: "злитих pull request’ів за чотири місяці — найбільше в команді"
+      - value:
+          en: "42%"
+          uk: "42 %"
+        label:
+          en: "of the mainline commits — 683 of 1,615"
+          uk: "комітів основної гілки — 683 із 1 615"
+      - value:
+          en: "2,137 → 8"
+          uk: "2 137 → 8"
+        label:
+          en: "database queries on the heaviest page"
+          uk: "запитів до бази на найважчій сторінці"
+      - value:
+          en: "3.9 → 0.3 s"
+          uk: "3,9 → 0,3 с"
+        label:
+          en: "the rotation calculation, rewritten as one query"
+          uk: "розрахунок ротацій, переписаний одним запитом"
+    plain:
+      heading:
+        en: "A staffing table in a spreadsheet, and every document typed again by hand"
+        uk: "Штатка в таблиці, а кожен документ щоразу набирають руками"
+      body:
+        - en: "A large organization runs on records: who holds which position, who is where today, what was issued to whom. Kept in spreadsheets, each of those answers is a file somebody updates by hand — and every daily document is typed again from it, with the same names and the same numbers."
+          uk: "Велика організація тримається на обліку: хто на якій посаді, хто де сьогодні, що кому видано. У таблицях кожна така відповідь — це файл, який хтось оновлює руками, а кожен щоденний документ набирають із нього заново, з тими самими прізвищами й тими самими номерами."
+        - en: "This system keeps the staff structure, the people, their positions and statuses and the property in one database, and <b>produces the daily documents and reports from that same data as finished DOCX, PDF and XLSX files.</b> The project began in November 2024 for one unit. I joined in August 2026 and in four months became its top contributor."
+          uk: "Ця система тримає штат, людей, їхні посади й статуси та майно в одній базі й <b>формує щоденні документи та рапорти з тих самих даних готовими файлами DOCX, PDF і XLSX.</b> Проєкт почали в листопаді 2024 для одного підрозділу. Я приєднався в серпні 2026 і за чотири місяці став автором найбільшого внеску."
+        - en: "<b>The part that changes the most.</b> It is no longer one unit’s application. Everything that names the unit — its details, its reference lists, its letterhead — moved out of the code and into the database, so <b>the same codebase now installs as a separate copy for any unit</b>, with a deploy template and a runbook."
+          uk: "<b>Те, що змінює найбільше.</b> Це вже не застосунок одного підрозділу. Усе, що називає підрозділ, — реквізити, довідники, бланк — переїхало з коду в базу, тож <b>та сама кодова база тепер ставиться окремою копією для будь-якого підрозділу</b>, із шаблоном деплою та інструкцією."
+    mine:
+      - en: "<b>One unit’s application into a template</b> — unit identity in the database, and a 162-commit fork brought back to mainline as a stack of 18 reviewed pull requests."
+        uk: "<b>Із застосунку одного підрозділу — шаблон</b>: реквізити підрозділу в базі, а форк на 162 коміти повернуто в основну гілку стеком із 18 pull request’ів через рев’ю."
+      - en: "<b>Staffing import from XLSX:</b> revisions of the staff, layout profiles and a background job. An older file never overwrites edits made after it."
+        uk: "<b>Імпорт штатки з XLSX:</b> редакції штату, профілі розкладки й фонова обробка. Старіший файл не затирає пізніших правок."
+      - en: "<b>The report builder and the DOCX engine:</b> a document is filled in on the unit’s own letterhead and numbered within the year."
+        uk: "<b>Конструктор рапортів і DOCX-рушій:</b> документ заповнюється на бланку самого підрозділу й отримує номер у межах року."
+      - en: "<b>The property ledger, second version:</b> double-entry postings under a lock, reversals instead of edits, and a reconciliation of the balances."
+        uk: "<b>Облік майна, друга версія:</b> проводки з подвійним записом під блокуванням, сторно замість правок і звірка залишків."
+    engineering:
+      heading:
+        en: "One codebase, a copy per unit — and pages that stay fast as the data grows"
+        uk: "Одна кодова база, копія на підрозділ — і сторінки, що не повільнішають із даними"
+      sub:
+        en: "Rails 8.1 on PostgreSQL 17, Solid Queue in place of Redis, Kamal for the deploy. Every change goes through review, a coverage gate, Brakeman and bundler-audit."
+        uk: "Rails 8.1 на PostgreSQL 17, Solid Queue замість Redis, деплой через Kamal. Кожна зміна проходить рев’ю, поріг покриття, Brakeman і bundler-audit."
+      items:
+        - title:
+            en: "A template, not a fork"
+            uk: "Шаблон, а не форк"
+          body:
+            en: "The application was written for one unit, with that unit’s name and reference lists in the code. <b>Unit identity now lives in the database</b>, and the work came back to mainline as <b>18 stacked pull requests</b> carrying 162 commits, each small enough to review. A new unit gets a deploy template and a runbook, not a branch to maintain."
+            uk: "Застосунок писали для одного підрозділу, з його назвою й довідниками в коді. <b>Реквізити підрозділу тепер лежать у базі</b>, а робота повернулась в основну гілку <b>стеком із 18 pull request’ів</b> на 162 коміти — кожен достатньо малий, щоб його прочитати. Новий підрозділ отримує шаблон деплою та інструкцію, а не гілку, яку треба супроводжувати."
+        - title:
+            en: "Staffing import in revisions"
+            uk: "Імпорт штатки редакціями"
+          body:
+            en: "The staffing table arrives as a spreadsheet. The import reads it through a <b>layout profile</b>, runs as a background job and writes a <b>new revision of the staff</b> instead of editing in place — so an older file cannot overwrite what was changed after it."
+            uk: "Штатка приходить таблицею. Імпорт читає її через <b>профіль розкладки</b>, працює фоновою задачею й записує <b>нову редакцію штату</b>, а не править наявну, — тож старіший файл не може затерти те, що змінили після нього."
+        - title:
+            en: "Rotations in one query"
+            uk: "Ротації одним запитом"
+          body:
+            en: "The rotation calculation walked the records in Ruby. Rewritten as <b>one query with CTEs and window functions</b>, it went from 3.9 s to 0.3 s on the full data set."
+            uk: "Розрахунок ротацій обходив записи в Ruby. Переписаний <b>одним запитом із CTE та віконними функціями</b>, він прискорився з 3,9 до 0,3 с на повному наборі даних."
+        - title:
+            en: "N+1, counted"
+            uk: "N+1, пораховані"
+          body:
+            en: "The positions page ran <b>2,137 queries and took 7.4 s</b>; it runs 8 now. Another page went from about 3,000 queries to 6. The JavaScript on a page without heavy widgets went from <b>906 KB to 356 KB</b>: the widgets load lazily, and the bundler has a budget it fails on."
+            uk: "Сторінка посад робила <b>2 137 запитів і відкривалась 7,4 с</b>; тепер їх 8. Ще одна сторінка — з близько 3 000 запитів до 6. JavaScript на сторінці без важких віджетів зменшився з <b>906 до 356 КБ</b>: віджети вантажаться ліниво, а збирач має бюджет, на якому падає."
+        - title:
+            en: "A ledger with double entry"
+            uk: "Облік із подвійним записом"
+          body:
+            en: "Property accounting, second version. Every movement is a <b>pair of postings written under a lock</b>, a mistake is reversed rather than edited, and a reconciliation proves that the balances agree with the postings."
+            uk: "Облік майна, друга версія. Кожен рух — це <b>пара проводок під блокуванням</b>, помилку сторнують, а не правлять, і звірка доводить, що залишки сходяться з проводками."
+        - title:
+            en: "Security, upgrades, the server"
+            uk: "Безпека, оновлення, сервер"
+          body:
+            en: "Two rounds of security fixes. <b>Rails 8.0 → 8.1</b>, then 8.1.4.1 for the advisories — with the <code>CurrentAttributes</code> change that broke 242 specs fixed on the way. The production server is mine as well: set up from scratch, with backups and monitoring, reachable over a private network only."
+            uk: "Дві хвилі виправлень безпеки. <b>Rails 8.0 → 8.1</b>, далі 8.1.4.1 через безпекові оповіщення — із виправленням зміни в <code>CurrentAttributes</code>, яка поклала 242 специ. Продакшн-сервер теж мій: піднятий з нуля, з бекапами й моніторингом, доступний лише з приватної мережі."
+    quality:
+      - value:
+          en: "12.8k"
+          uk: "12,8 тис."
+        label:
+          en: "RSpec examples, plus 4,450 Vitest tests"
+          uk: "RSpec-прикладів і ще 4 450 тестів Vitest"
+      - value:
+          en: "90%"
+          uk: "90 %"
+        label:
+          en: "line-coverage gate in CI"
+          uk: "поріг покриття рядків у CI"
+      - value:
+          en: "356 KB"
+          uk: "356 КБ"
+        label:
+          en: "of JavaScript on a page, down from 906"
+          uk: "JavaScript на сторінці замість 906"
+      - value:
+          en: "18"
+          uk: "18"
+        label:
+          en: "reviewed pull requests that carried the fork back"
+          uk: "pull request’ів через рев’ю, якими повернуто форк"
+    scope_note:
+      en: "<b>Stated plainly:</b> this is a defense project, so there is no organization name, no screenshot and no production figure here — only the engineering, counted in git and pull requests as of December 2026. The project is older than my part in it: it began in November 2024, and these numbers cover the four months since August 2026."
+      uk: "<b>Скажемо прямо:</b> це оборонний проєкт, тому тут немає назви організації, скриншотів і цифр із продакшну — лише інженерна робота, порахована в git і pull request’ах станом на грудень 2026. Проєкт старший за мою участь: його почали в листопаді 2024, а ці цифри охоплюють чотири місяці з серпня 2026."
+  - slug: "intelligence"
+    mark: "02"
     own: false
     year:
       en: "2023–2026"
@@ -151,7 +296,7 @@ cases:
       en: "<b>Scope, honestly.</b> Helm charts, Dockerfiles and CI pipelines were owned by dedicated people on this platform — we worked inside a Kubernetes/CircleCI environment rather than building it. Our contribution is applied backend and data work. Every number here is counted from git history, at our last commit in February 2026."
       uk: "<b>Про межі — чесно.</b> Helm-чарти, Dockerfile і CI-пайплайни на цій платформі належали окремим людям — ми працювали в Kubernetes/CircleCI-оточенні, а не будували його. Наш внесок — прикладний бекенд і робота з даними. Усі цифри порахувані з git-історії станом на наш останній коміт у лютому 2026-го."
   - slug: "dna"
-    mark: "02"
+    mark: "03"
     own: true
     year:
       en: "2023–2026"
@@ -297,7 +442,7 @@ cases:
       en: "<b>On the reach figure:</b> 33M+ is the sum of subscriber counts across managed channels, not unique people — around 7M distinct Telegram accounts have passed through the platform. We state both because the first number flatters and the second is true."
       uk: "<b>Про цифру охоплення:</b> 33 млн+ — це сума підписників керованих каналів, а не унікальні люди — через платформу пройшло близько 7 млн різних Telegram-акаунтів. Наводимо обидві, бо перша лестить, а друга правдива."
   - slug: "wardybot"
-    mark: "03"
+    mark: "04"
     own: true
     year:
       en: "2023–present"
@@ -442,7 +587,7 @@ cases:
       en: "<b>Engineering culture, since it is ours to answer for:</b> 110k lines of tests against 52k of code, no RuboCop todo file, a pre-commit gate on Ruby and TypeScript, CI on every push, AI review on every pull request. 196 zero-downtime deploys, all of them ours."
       uk: "<b>Інженерна культура — бо відповідати за неї нам:</b> 110 тис. рядків тестів проти 52 тис. коду, жодного RuboCop todo, pre-commit гейт на Ruby і TypeScript, CI на кожен пуш, AI-рев’ю на кожен pull request. 196 деплоїв без простою — усі наші."
   - slug: "leads"
-    mark: "04"
+    mark: "05"
     own: false
     year:
       en: "2022–2025"
@@ -588,7 +733,7 @@ cases:
       en: "<b>Scope, honestly.</b> This is a codebase from 2018 with 34 contributors — our share is the 9th by volume, and we did not architect it. What we can claim is ownership of specific high-risk areas inside it, and that every endpoint we added is documented and specced."
       uk: "<b>Про межі — чесно.</b> Це кодова база з 2018 року з 34 контриб’юторами — наш внесок 9-й за обсягом, і проєктували її не ми. Що ми справді можемо заявити — відповідальність за конкретні високоризикові зони всередині й те, що кожен доданий нами ендпоінт задокументований і покритий тестами."
   - slug: "imagemaker"
-    mark: "05"
+    mark: "06"
     own: true
     year:
       en: "2022–present"
@@ -733,7 +878,7 @@ cases:
       en: "<b>Worth stating:</b> the interesting engineering here is not scale — it is doing image rendering, LLM calls and cross-server RPC inside twelve dollars a month without the user ever seeing a failure."
       uk: "<b>Варто сказати прямо:</b> цікава інженерія тут не в масштабі — а в тому, щоб робити рендер зображень, виклики LLM і міжсерверний RPC у межах дванадцяти доларів на місяць так, щоб користувач ніколи не побачив збою."
   - slug: "chatgpt"
-    mark: "06"
+    mark: "07"
     own: true
     year:
       en: "2023–present"
@@ -878,7 +1023,7 @@ cases:
       en: "<b>Stated plainly:</b> this is the least architecturally ambitious project here and the most commercially direct one. We include it because “we have shipped a product that takes money from strangers and renews it automatically” is a different claim from “we have shipped a product”."
       uk: "<b>Скажемо прямо:</b> це найменш архітектурно амбітний проєкт тут і найпряміший комерційно. Ми включаємо його, бо «ми зробили продукт, який бере гроші в незнайомців і продовжує підписку сам» — це інша заява, ніж «ми зробили продукт»."
   - slug: "rubycoin"
-    mark: "07"
+    mark: "08"
     own: true
     year:
       en: "2022–present"

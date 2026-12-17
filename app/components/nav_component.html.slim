@@ -27,7 +27,7 @@ nav.rc-nav data-controller="nav" data-action="keydown@window->nav#escape click@w
 
       .rc-nav__locales
         - locales.each do |locale|
-          = link_to locale.upcase, locale_path(locale),
+          = link_to locale_label(locale), locale_path(locale),
             class: "rc-nav__locale #{'is-current' if current_locale?(locale)}",
             lang: locale, hreflang: locale,
             aria: { current: ('true' if current_locale?(locale)) }

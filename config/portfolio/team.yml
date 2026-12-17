@@ -7,7 +7,7 @@
 # Keys are case slugs from cases.yml. `person` is an id from people.yml.
 #
 # `solo: true` renders as a statement ("Solo — the studio’s only person on it"), never as an empty team
-# block. Only the two myHomeIQ cases are solo — everything else has a named team. `outside:` is the honest note for commercial work: the wider team existed but was
+# block. Only the miltech and the two myHomeIQ cases are solo — everything else has a named team. `outside:` is the honest note for commercial work: the wider team existed but was
 # the client's, not this studio's. Do not drop it — on those two cases the case page itself
 # already prints its own — "9th of 34 contributors" on leads, "#2 / 14" on intelligence — and the team block must agree with it.
 #
@@ -15,6 +15,20 @@
 # format, and it is what keeps six people on one screen without inflation.
 
 contributions:
+  miltech:
+    - person: "danyil"
+      solo: true
+      role: { en: "Lead Rails Engineer", uk: "Провідний Rails-інженер" }
+      period: { en: "2026–present", uk: "2026–дотепер" }
+      did:
+        - en: "Turned one unit’s application into a template any unit can deploy."
+          uk: "Зробив із застосунку одного підрозділу шаблон, який розгортає будь-який підрозділ."
+        - en: "290 merged pull requests in four months: the import, the reports, the ledger, the server."
+          uk: "290 злитих pull request’ів за чотири місяці: імпорт, рапорти, облік майна, сервер."
+      outside:
+        en: "The other six contributors are the organization’s own team — not people from this studio."
+        uk: "Решта шість контриб’юторів — власна команда організації, не люди з цієї студії."
+
   intelligence:
     - person: "danyil"
       solo: true

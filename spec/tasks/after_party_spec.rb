@@ -21,7 +21,7 @@ RSpec.describe 'after_party:run' do # rubocop:disable RSpec/DescribeClass
     expect(run.aborted?).to be(false)
     expect(AfterParty::TaskRecord.pluck(:version)).to match_array(task_files.map { |file| file.basename.to_s[/\A\d+/] })
     expect(legacy.reload.rich_body(:uk).body.to_plain_text).to eq('Українська стаття')
-    expect(Case.count).to eq(7)
+    expect(Case.count).to eq(8)
   end
 
   it 'finds nothing to do the second time' do
@@ -36,7 +36,7 @@ RSpec.describe 'after_party:run' do # rubocop:disable RSpec/DescribeClass
     it 'prints the reports a real run prints, and says it rolled back' do
       run = run_task('after_party:run')
 
-      expect(run.stdout).to include('[dry run] every task below', 'bodies written: 2', 'cases imported: 7',
+      expect(run.stdout).to include('[dry run] every task below', 'bodies written: 2', 'cases imported: 8',
                                     'markup dropped:', '[dry run] rolled back')
     end
 
@@ -54,7 +54,7 @@ RSpec.describe 'after_party:run' do # rubocop:disable RSpec/DescribeClass
 
       run_task('after_party:run')
 
-      expect(Case.count).to eq(7)
+      expect(Case.count).to eq(8)
       expect(legacy.reload.rich_body(:en).body.to_plain_text).to eq('English body')
     end
 

@@ -6,9 +6,9 @@ RSpec.describe Cases::Importer do
   it 'loads every case from the yaml in display order' do
     result = described_class.call
 
-    expect(result.imported).to eq(%w[intelligence dna wardybot leads imagemaker chatgpt rubycoin])
+    expect(result.imported).to eq(%w[miltech intelligence dna wardybot leads imagemaker chatgpt rubycoin])
     expect(Case.ordered.pluck(:slug)).to eq(result.imported)
-    expect(Case.ordered.pluck(:mark)).to eq(%w[01 02 03 04 05 06 07])
+    expect(Case.ordered.pluck(:mark)).to eq(%w[01 02 03 04 05 06 07 08])
   end
 
   # This is the point of the class: a figure that changed shape on the way into JSONB has to
@@ -17,7 +17,7 @@ RSpec.describe Cases::Importer do
     expect(described_class.call).to be_ok
   end
 
-  it 'is idempotent — running it twice leaves seven cases, not fourteen' do
+  it 'is idempotent — running it twice leaves eight cases, not sixteen' do
     described_class.call
 
     expect { described_class.call }.not_to change(Case, :count)
@@ -33,7 +33,7 @@ RSpec.describe Cases::Importer do
 
     expect(dna.reload.year).to eq('1999')
     expect(result.imported).to be_empty
-    expect(result.kept.size).to eq(7)
+    expect(result.kept.size).to eq(8)
   end
 
   it 'creates only the cases the table is missing' do
@@ -80,7 +80,7 @@ RSpec.describe Cases::Importer do
       result = described_class.new(path).call
 
       expect(result).not_to be_ok
-      expect(result.mismatches).to include(a_string_matching(/dna\.mark: expected 2, stored "2"/))
+      expect(result.mismatches).to include(a_string_matching(/intelligence\.mark: expected 2, stored "2"/))
       expect(result.imported).to be_empty
       expect(Case.count).to eq(0)
     end
@@ -93,7 +93,7 @@ RSpec.describe Cases::Importer do
       described_class.new(path, force: true).call
 
       expect(Case.order(:position).pluck(:slug, :updated_at).first(3)).to eq(before.first(3))
-      expect(Case.find_by!(slug: 'dna').mark).to eq('02')
+      expect(Case.find_by!(slug: 'intelligence').mark).to eq('02')
     end
 
     it 'writes none of the cases when a later one is invalid' do
@@ -111,7 +111,7 @@ RSpec.describe Cases::Importer do
     result = described_class.call
 
     expect(result.strays).to eq(['dna-renamed'])
-    expect(Case.count).to eq(8)
+    expect(Case.count).to eq(9)
   end
 
   it 'has no strays when the table holds only what the file names' do

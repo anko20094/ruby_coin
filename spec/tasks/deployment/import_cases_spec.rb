@@ -10,11 +10,11 @@ RSpec.describe 'the cases deployment tasks' do
   describe 'after_party:import_cases' do
     let(:task) { 'after_party:import_cases' }
 
-    it 'loads the seven cases and records itself' do
+    it 'loads the eight cases and records itself' do
       run = run_task(task)
 
-      expect(run.stdout).to include('cases imported: 7, kept: 0', 'every field matches the yaml')
-      expect(Case.count).to eq(7)
+      expect(run.stdout).to include('cases imported: 8, kept: 0', 'every field matches the yaml')
+      expect(Case.count).to eq(8)
       expect(AfterParty::TaskRecord.where(version: '20260822131500').count).to eq(1)
     end
 
@@ -43,7 +43,7 @@ RSpec.describe 'the cases deployment tasks' do
 
       run = run_task(task)
 
-      expect(run.stdout).to include('cases imported: 0, kept: 7')
+      expect(run.stdout).to include('cases imported: 0, kept: 8')
       expect(Case.find_by!(slug: 'dna')[:title]['en']).to eq('EDITED IN ADMIN')
     end
 

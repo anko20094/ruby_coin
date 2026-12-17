@@ -90,7 +90,7 @@ describe NavComponent, type: :component do
   it 'offers both locales, with the active one marked' do
     render_in(:en)
 
-    expect(page.all('.rc-nav__locale').map(&:text)).to eq(%w[UK EN])
+    expect(page.all('.rc-nav__locale').map(&:text)).to eq(%w[UA EN])
     expect(page.find('.rc-nav__locale.is-current').text).to eq('EN')
   end
 

@@ -66,6 +66,11 @@ class NavComponent < ViewComponent::Base
     helpers.page_locales
   end
 
+  # The address carries the language's code; a reader looks for the country's.
+  LOCALE_LABELS = { 'uk' => 'UA' }.freeze
+
+  def locale_label(locale) = LOCALE_LABELS.fetch(locale) { locale.upcase }
+
   def current_locale?(locale)
     I18n.locale.to_s == locale
   end

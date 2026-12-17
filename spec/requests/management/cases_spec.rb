@@ -24,7 +24,7 @@ describe 'the admin case screens', type: :request do
       get management_cases_path(locale: 'en')
 
       expect(response).to be_successful
-      expect(response.body.scan('class="mg-case-row"').size).to eq(7)
+      expect(response.body.scan('class="mg-case-row"').size).to eq(8)
       expect(response.body.index('intelligence')).to be < response.body.index('rubycoin')
     end
 

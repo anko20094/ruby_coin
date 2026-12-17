@@ -53,6 +53,8 @@ cv:
       body:
         en: "Top contributor: <b>290 merged pull requests in four months</b>, the most on the team. Turned a single-unit application into a template any unit can deploy. Cut a heavy page from 2,137 database queries to 8 and a rotation query from 3.9 s to 0.3 s. Built a double-entry property ledger and led two rounds of security fixes."
         uk: "Найбільший внесок у команді: <b>290 злитих pull request’ів за чотири місяці</b>. Перетворив застосунок одного підрозділу на шаблон, який розгортає будь-який підрозділ. Зменшив важку сторінку з 2 137 запитів до бази до 8, а запит ротацій — з 3,9 до 0,3 с. Побудував облік майна з подвійним записом і провів дві хвилі виправлень безпеки."
+      cases:
+        - "miltech"
     - period: "2022–2026"
       org: "myHomeIQ"
       title:

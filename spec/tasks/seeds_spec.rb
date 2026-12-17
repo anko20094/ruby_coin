@@ -78,7 +78,7 @@ RSpec.describe 'db/seeds.rb' do # rubocop:disable RSpec/DescribeClass
 
       seed
 
-      expect(counts).to eq([7, JournalController::PER_PAGE + 2, 1])
+      expect(counts).to eq([8, JournalController::PER_PAGE + 2, 1])
       expect([Case.count, Post.count, User.count]).to eq(counts)
     end
 

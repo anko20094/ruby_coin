@@ -5,7 +5,7 @@ class Cases::Topics
   # are single words ("postgres", "hotwire"); a stack item is a line of prose ("PostgreSQL 18",
   # "Hotwire · Stimulus"), so both sides are reduced to the same lower-case keys and compared.
   #
-  # A key every case carries is dropped: all seven are Rails, so "rails" would tie each entry to
+  # A key every case carries is dropped: every one is Rails, so "rails" would tie each entry to
   # each project and say nothing about which one it is about.
   ALIASES = { 'postgresql' => 'postgres' }.freeze
   POSTS_PER_CASE = 3

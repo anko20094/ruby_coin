@@ -68,7 +68,7 @@ en:
     who_am_i:
       question1: Who are you?
       answer1_1: We are RubyCoin, a Rails studio from Lviv. Since 2022 we have been building products on Ruby on Rails and running them for years.
-      answer1_2_html: Seven of them are described in the <a href="/en/work">portfolio</a> — with production figures and the names of the people who worked on them.
+      answer1_2_html: Eight of them are described in the <a href="/en/work">portfolio</a> — with production figures and the names of the people who worked on them.
     services:
       question2: What do you do?
       answer2_1: Web products and back ends on Rails from scratch — from the architecture to production.
@@ -409,7 +409,7 @@ en:
       one: "%{count} product"
       other: "%{count} products"
     # Not "people": one of the seven on the roster is a machine, and it is credited on four of the
-    # seven projects. The home page counts the humans separately for the same reason.
+    # eight projects. The home page counts the humans separately for the same reason.
     contributors:
       one: "%{count} contributor"
       other: "%{count} contributors"
