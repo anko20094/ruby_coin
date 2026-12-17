@@ -2,9 +2,10 @@
 - page_meta description: t('cv.show.meta_description'), image: "/og/site-#{I18n.locale}.png", type: 'profile'
 
 .cv-page
-  = render PageHeadComponent.new(title: t('cv.show.title'), uid: 'cv-anchor') do
+  - name = @profile.name.presence
+  = render PageHeadComponent.new(title: name || t('cv.show.title'), eyebrow: (t('cv.show.title') if name), uid: 'cv-anchor') do
     .cv-page__identity
-      span= [@profile.name, @profile.role, @profile.years].compact_blank.join(' · ')
+      span= [@profile.role, @profile.years].compact_blank.join(' · ')
       / The page a recruiter prints. There is no PDF to download and this is most of why there
       / does not need to be one — theme/_print.scss makes the printed page the CV.
       button.cv-page__print.rc-button[type="button" data-controller="print" data-action="print#now"]

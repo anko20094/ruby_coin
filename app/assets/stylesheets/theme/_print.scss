@@ -88,6 +88,7 @@
   .rc-gem,
   .rc-glow,
   .rc-rings,
+  .cv-page .rc-pagehead .rc-eyebrow,
   .rc-pagehead__gem,
   // Initials in a box carry nothing on paper; a photograph does, and is kept (below).
   .rc-monogram:not(.rc-monogram--photo),
@@ -197,7 +198,7 @@
   .cv-row {
     grid-template-columns: 24pt minmax(0, 1fr) 104pt;
     gap: 10pt;
-    padding: 8pt 0;
+    padding: 5pt 0;
   }
 
   .cv-row__mark {
@@ -205,7 +206,7 @@
     font-size: 12pt;
   }
 
-  .cv-row__title { font-size: 15pt; }
+  .cv-row__title { font-size: 14pt; }
 
   .cv-row__tagline {
     margin-top: 2pt;
@@ -223,14 +224,14 @@
     text-align: right;
   }
 
-  .cv-row__metric-value { font-size: 18pt; }
+  .cv-row__metric-value { font-size: 16pt; }
 
   .cv-row__metric-label {
     margin-top: 2pt;
     font-size: 8pt;
   }
 
-  .pf-career__entry { padding: 8pt 0; }
+  .pf-career__entry { padding: 6pt 0; }
 
   .pf-career__org { font-size: 15pt; }
 
@@ -240,7 +241,11 @@
   .pf-career__note,
   .pf-career__when { font-size: 8.5pt; }
 
-  .pf-career__body { margin-top: 4pt; }
+  .pf-career__body {
+    max-width: none;
+    margin-top: 3pt;
+    line-height: 1.42;
+  }
 
   .pf-career__cases { margin-top: 5pt; }
 

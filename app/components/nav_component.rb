@@ -66,6 +66,8 @@ class NavComponent < ViewComponent::Base
     helpers.page_locales
   end
 
+  def locale_label(locale) = t("work.nav.locales.#{locale}", default: locale.upcase)
+
   def current_locale?(locale)
     I18n.locale.to_s == locale
   end

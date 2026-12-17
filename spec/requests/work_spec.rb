@@ -10,7 +10,7 @@ describe 'the work pages', type: :request do
       get work_path(locale: 'uk')
 
       expect(response).to have_http_status(:ok)
-      expect(response.parsed_body.css('article.wk-project.rc-panel').size).to eq(7)
+      expect(response.parsed_body.css('article.wk-project.rc-panel').size).to eq(8)
     end
 
     it 'lets J/K walk the cards, with a hint drawn hidden until the script is there' do
@@ -32,8 +32,8 @@ describe 'the work pages', type: :request do
       get work_path(locale: 'en')
 
       expect(response.body).to include('rc-monogram')
-      # myHomeIQ Intelligence and Leads: the wider team there was the client's.
-      expect(response.body.scan('>solo<').size).to eq(2)
+      # The miltech case, myHomeIQ Intelligence and Leads: the wider team there was the client's.
+      expect(response.body.scan('>solo<').size).to eq(3)
       # Not "6 people": one of the six credited on DNA is the machine.
       expect(response.body).to include('6 contributors')
     end
@@ -78,7 +78,7 @@ describe 'the work pages', type: :request do
       before { get work_path(locale: 'en') }
 
       it 'draws every card open, with its toggle and the bar hidden until script takes over' do
-        expect(cards.size).to eq(7)
+        expect(cards.size).to eq(8)
         expect(cards.css('.wk-project.is-collapsed')).to be_empty
         expect(cards.css('.wk-project__toggle')).to all(satisfy { |toggle| toggle.key?('hidden') })
         expect(response.parsed_body.at_css('.wk-deck__bar').key?('hidden')).to be(true)
@@ -113,7 +113,7 @@ describe 'the work pages', type: :request do
       it 'keeps the title as the link to the case' do
         link = cards.first.at_css('h2.wk-project__title a.wk-project__link')
 
-        expect(link['href']).to eq(work_case_path(slug: 'intelligence', locale: 'en'))
+        expect(link['href']).to eq(work_case_path(slug: 'miltech', locale: 'en'))
       end
 
       it 'lets a floating card fold on a click outside or Esc' do
@@ -297,7 +297,7 @@ describe 'the work pages', type: :request do
     it 'wraps the pager at the end of the list' do
       get work_case_path(slug: 'rubycoin', locale: 'uk')
 
-      expect(response.body).to include(work_case_path(slug: 'intelligence', locale: 'uk'))
+      expect(response.body).to include(work_case_path(slug: 'miltech', locale: 'uk'))
     end
   end
 

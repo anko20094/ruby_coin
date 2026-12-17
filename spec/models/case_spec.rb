@@ -243,8 +243,8 @@ RSpec.describe Case do
     end
 
     it 'wraps at both ends of the list' do
-      expect(described_class.find_by!(slug: 'rubycoin').neighbours.map(&:slug)).to eq(%w[chatgpt intelligence])
-      expect(described_class.find_by!(slug: 'intelligence').neighbours.first.slug).to eq('rubycoin')
+      expect(described_class.find_by!(slug: 'rubycoin').neighbours.map(&:slug)).to eq(%w[chatgpt miltech])
+      expect(described_class.find_by!(slug: 'miltech').neighbours.first.slug).to eq('rubycoin')
     end
 
     it 'points a lone case at itself rather than raising' do
@@ -257,8 +257,8 @@ RSpec.describe Case do
 
   describe '#number' do
     it 'is the position in the list, counting from one' do
-      expect(described_class.find_by!(slug: 'intelligence').number).to eq(1)
-      expect(described_class.find_by!(slug: 'rubycoin').number).to eq(7)
+      expect(described_class.find_by!(slug: 'miltech').number).to eq(1)
+      expect(described_class.find_by!(slug: 'rubycoin').number).to eq(8)
     end
   end
 

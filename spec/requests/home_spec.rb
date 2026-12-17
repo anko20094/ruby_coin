@@ -95,12 +95,12 @@ describe 'the home page', type: :request do
       get root_path(locale: 'en')
 
       cards = response.parsed_body.css('.hm-case')
-      intelligence = Case.find_by!(slug: 'intelligence')
+      first = Case.ordered.first
 
       expect(cards.css('.hm-case__cover, .hm-case__glyph, .hm-case__mark')).to be_empty
       expect(cards.css('.hm-case__lead svg.rc-gem').size).to eq(HomeController::RECENT_CASES)
       expect(cards.first.at_css('.hm-case__figure[data-controller="count-up"]').text)
-        .to eq(ProseHelper.plain(intelligence.headline_metric[:value]))
+        .to eq(ProseHelper.plain(I18n.with_locale(:en) { first.headline_metric[:value] }))
     end
 
     it 'gives each card a different shade of the stone' do
