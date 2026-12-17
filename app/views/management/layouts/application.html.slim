@@ -1,7 +1,10 @@
 doctype html
 html lang=I18n.locale
   head
-    = favicon_link_tag asset_path('favicon.ico')
+    / The .ico is for the browsers that take no SVG; one that takes both prefers the vector.
+    = favicon_link_tag asset_path('favicon.ico'), sizes: '48x48'
+    = favicon_link_tag asset_path('favicon.svg'), type: 'image/svg+xml'
+    = favicon_link_tag asset_path('apple-touch-icon.png'), rel: 'apple-touch-icon', type: 'image/png'
     meta charset="utf-8"
     title
       = content_for?(:title) ? yield(:title) : MetaHelper::SITE_NAME

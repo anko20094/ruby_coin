@@ -86,9 +86,8 @@
   .rc-glow,
   .rc-rings,
   .rc-pagehead__gem,
-  // Initials in a box carry nothing on paper, and they are what stands in for a photograph
-  // until six real ones arrive.
-  .rc-monogram,
+  // Initials in a box carry nothing on paper; a photograph does, and is kept (below).
+  .rc-monogram:not(.rc-monogram--photo),
   .cv-page__print,
   .pf-updated__aside,
   .wk-case__skip,
@@ -121,7 +120,7 @@
   }
 
   .rc-pagehead__title,
-  .tm-person__name { font-size: 26pt; }
+  .tm-person__name { font-size: 22pt; }
 
   .tm-person__head { padding: 0 0 12pt; }
 
@@ -136,13 +135,112 @@
   .wk-panel,
   .wk-card { break-inside: avoid; }
 
-  .pf-block { break-before: auto; }
+  .pf-block {
+    break-before: auto;
+    margin-top: 18pt;
+  }
+
+  // A heading at the foot of a page, with its section on the next one, reads as a stray line.
+  .rc-track { break-after: avoid; }
+
+  .cv-page__lede {
+    margin: 6pt 0 10pt;
+    font-size: 9.5pt;
+    break-inside: avoid;
+  }
+
+  .pf-summary {
+    margin-top: 8pt;
+    font-size: 14pt;
+    max-width: none;
+  }
+
+  .pf-contact {
+    padding: 9pt 12pt;
+    font-size: 9pt;
+  }
+
+  .pf-contact__label {
+    margin-top: 5pt;
+    font-size: 8pt;
+  }
+
+  .pf-contact__row + .pf-contact__label { margin-top: 6pt; }
+
+  .pf-contact__row { align-items: baseline; }
+
+  .pf-stack,
+  .pf-strengths { break-inside: avoid; }
+
+  // The face beside the contacts, at passport size: the 280px portrait alone took a third of
+  // the first page.
+  .split-aside {
+    flex-flow: row wrap;
+    align-items: flex-start;
+    gap: 8pt 14pt;
+  }
+
+  .split-aside .rc-monogram--photo {
+    flex: none;
+    width: 30mm;
+    height: 30mm;
+  }
+
+  .split-aside .pf-contact { flex: 1; }
+
+  .split-aside .pf-updated { flex-basis: 100%; }
+
+  // Paper is as wide as a tablet, and the tablet layout stacks every figure under its row:
+  // seven projects ran to three pages. The desktop row, set smaller, keeps them on one.
+  .cv-row {
+    grid-template-columns: 24pt minmax(0, 1fr) 104pt;
+    gap: 10pt;
+    padding: 8pt 0;
+  }
+
+  .cv-row__mark {
+    padding-top: 2pt;
+    font-size: 12pt;
+  }
+
+  .cv-row__title { font-size: 15pt; }
+
+  .cv-row__tagline {
+    margin-top: 2pt;
+    font-size: 9.5pt;
+  }
+
+  .cv-row__meta {
+    margin-top: 3pt;
+    font-size: 8.5pt;
+  }
+
+  .cv-row__metric {
+    grid-column: auto;
+    margin-top: 0;
+    text-align: right;
+  }
+
+  .cv-row__metric-value { font-size: 18pt; }
+
+  .cv-row__metric-label {
+    margin-top: 2pt;
+    font-size: 8pt;
+  }
+
+  .pf-career__entry { padding: 10pt 0; }
+
+  .pf-career__head { grid-template-columns: minmax(0, 1fr) auto; }
+
+  .pf-career__when { text-align: right; }
 
   // A link the reader cannot click is a link they cannot follow — print where it went. Only
   // for the contact column: on a project row the ::after becomes another grid cell and the
   // URL comes out as a one-character-wide column down the page.
-  // An address printed after itself is noise, and that is all a mailto: adds.
-  .pf-contact__value[href^='mailto:']::after { content: none; }
+  // An address printed after itself is noise: that is all a mailto: adds, and all a label
+  // that already reads "github.com/x" would get.
+  .pf-contact__value[href^='mailto:']::after,
+  .pf-contact__value.pf-contact__value--address::after { content: none; }
 
   .pf-contact__value::after {
     content: ' (' attr(href) ')';

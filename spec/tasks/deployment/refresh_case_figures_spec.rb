@@ -2,9 +2,11 @@
 
 require 'rails_helper'
 
-RSpec.describe 'after_party:fix_case_wording' do
-  let(:task) { 'after_party:fix_case_wording' }
-  let(:changes) { YAML.load_file(Rails.root.join('lib', 'tasks', 'deployment', '20261109120000_fix_case_wording.yml')) }
+RSpec.describe 'after_party:refresh_case_figures' do
+  let(:task) { 'after_party:refresh_case_figures' }
+  let(:changes) do
+    YAML.load_file(Rails.root.join('lib', 'tasks', 'deployment', '20261217120000_refresh_case_figures.yml'))
+  end
 
   def typed(column, value) = Case.new(column => value)[column]
 
@@ -37,14 +39,14 @@ RSpec.describe 'after_party:fix_case_wording' do
   it 'brings every changed column to the yaml, and records itself' do
     run = run_task(task)
 
-    expect(run.stdout).to include('case wording fixed in:')
+    expect(run.stdout).to include('case figures refreshed in:')
     changes.each do |slug, columns|
       kase = Case.find_by!(slug: slug)
       columns.each_key do |column|
         expect(kase[column]).to eq(typed(column, source.dig(slug, column))), "#{slug}.#{column}"
       end
     end
-    expect(AfterParty::TaskRecord.where(version: '20261109120000').count).to eq(1)
+    expect(AfterParty::TaskRecord.where(version: '20261217120000').count).to eq(1)
   end
 
   it 'leaves a column the admin has edited, names it, and finds nothing on a second pass' do
@@ -60,6 +62,6 @@ RSpec.describe 'after_party:fix_case_wording' do
     expect(run.stdout).to include("left for a person: #{slug}.#{column}")
 
     AfterParty::TaskRecord.delete_all
-    expect(run_task(task).stdout).to include('case wording fixed in: none')
+    expect(run_task(task).stdout).to include('case figures refreshed in: none')
   end
 end
