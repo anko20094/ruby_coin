@@ -54,6 +54,9 @@
 
   .rc-pagehead__inner { display: block; }
 
+  // The band's screen padding below the last block is enough to push an empty page out.
+  .cv-page__band { padding-bottom: 0; }
+
   .rc-pagehead__extra { margin-top: 6pt; }
 
   // The reveal entrance is for a screen being scrolled; on paper everything is simply there.
@@ -137,7 +140,7 @@
 
   .pf-block {
     break-before: auto;
-    margin-top: 18pt;
+    margin-top: 14pt;
   }
 
   // A heading at the foot of a page, with its section on the next one, reads as a stray line.
@@ -228,7 +231,21 @@
     font-size: 8pt;
   }
 
-  .pf-career__entry { padding: 10pt 0; }
+  .pf-career__entry { padding: 8pt 0; }
+
+  .pf-career__org { font-size: 15pt; }
+
+  .pf-career__title,
+  .pf-career__body { font-size: 9.5pt; }
+
+  .pf-career__note,
+  .pf-career__when { font-size: 8.5pt; }
+
+  .pf-career__body { margin-top: 4pt; }
+
+  .pf-career__cases { margin-top: 5pt; }
+
+  .pf-strengths { margin-top: 10pt; }
 
   .pf-career__head { grid-template-columns: minmax(0, 1fr) auto; }
 

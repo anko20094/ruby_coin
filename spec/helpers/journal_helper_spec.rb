@@ -7,6 +7,18 @@ RSpec.describe JournalHelper do
 
   around { |example| I18n.with_locale(:en) { example.run } }
 
+  describe '#home_entry_date' do
+    it 'dates an entry of the last year and leaves an older one undated' do
+      fresh = build_stubbed(:post, created_at: Time.zone.local(2026, 11, 3))
+      old = build_stubbed(:post, created_at: Time.zone.local(2024, 2, 25))
+
+      travel_to(Time.zone.local(2026, 12, 17)) do
+        expect(helper.home_entry_date(fresh)).to eq('2026·11·03')
+        expect(helper.home_entry_date(old)).to be_nil
+      end
+    end
+  end
+
   describe '#journal_body' do
     describe 'with a cache store' do
       around do |example|

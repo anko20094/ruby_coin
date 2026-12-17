@@ -30,6 +30,12 @@ module JournalHelper
     Rouge::Formatters::HTML.new.format(lexer.new.lex(source)).html_safe # rubocop:disable Rails/OutputSafety -- Rouge escapes its input
   end
 
+  # The home page dates an entry only while the date is news. An older entry is a lesson that
+  # still holds, and a row of old dates under the hero read as a studio that had stopped.
+  def home_entry_date(post)
+    post.created_at.strftime('%Y·%m·%d') if post.created_at > 1.year.ago
+  end
+
   # `tags: false` where the page draws them as chips of their own — the home page's latest
   # entry did both, and printed the same three tags twice ten pixels apart.
   def journal_byline(post, tags: true)
