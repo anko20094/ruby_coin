@@ -1,0 +1,157 @@
+# The headline tile is a case’s first metric: these cases now lead with a result, not a count.
+dna:
+  metrics:
+    from:
+    - value:
+        en: 33M+
+        uk: 33 млн+
+      label:
+        en: combined reach of managed channels
+        uk: сукупне охоплення керованих каналів
+    - value:
+        en: 10k+
+        uk: 10 тис.+
+      label:
+        en: platform customers · 7.7M users in their bots
+        uk: клієнтів платформи · 7,7 млн користувачів у їхніх ботах
+    - value:
+        en: "~23k"
+        uk: "~23 тис."
+      label:
+        en: posts through the pipeline daily
+        uk: постів через пайплайн щодня
+    - value:
+        en: "×20"
+        uk: "×20"
+      label:
+        en: customer growth in 14 months
+        uk: зростання клієнтів за 14 місяців
+    to:
+    - value:
+        en: 7.7M
+        uk: 7,7 млн
+      label:
+        en: users in the bots customers run on the platform
+        uk: користувачів у ботах, які клієнти ведуть на платформі
+    - value:
+        en: 10k+
+        uk: 10 тис.+
+      label:
+        en: platform customers — ×20 in 14 months
+        uk: клієнтів платформи — ×20 за 14 місяців
+    - value:
+        en: 33M+
+        uk: 33 млн+
+      label:
+        en: combined reach of managed channels
+        uk: сукупне охоплення керованих каналів
+    - value:
+        en: "~23k"
+        uk: "~23 тис."
+      label:
+        en: posts through the pipeline daily
+        uk: постів через пайплайн щодня
+intelligence:
+  metrics:
+    from:
+    - value:
+        en: '295'
+        uk: '295'
+      label:
+        en: commits merged to mainline — 20% of the repository
+        uk: комітів у мейнлайні — 20 % репозиторію
+    - value:
+        en: "#2 / 14"
+        uk: "#2 / 14"
+      label:
+        en: contributors · a commit in 33 of the 34 months
+        uk: контриб’юторів · коміт у 33 із 34 місяців
+    - value:
+        en: '64'
+        uk: '64'
+      label:
+        en: schema migrations — 22.5% of all in the repo
+        uk: міграції схеми — 22,5 % усіх у репо
+    - value:
+        en: 20.5%
+        uk: 20,5 %
+      label:
+        en: of the live application code is still ours
+        uk: живого коду застосунку досі наш
+    to:
+    - value:
+        en: 8 years
+        uk: 8 років
+      label:
+        en: of every recorded US sale and mortgage — and the service stayed fast
+        uk: історії всіх зареєстрованих угод та іпотек США — і сервіс лишився швидким
+    - value:
+        en: "#2 / 14"
+        uk: "#2 / 14"
+      label:
+        en: contributors · a commit in 33 of the 34 months
+        uk: контриб’юторів · коміт у 33 із 34 місяців
+    - value:
+        en: 20.5%
+        uk: 20,5 %
+      label:
+        en: of the live application code is still ours
+        uk: живого коду застосунку досі наш
+    - value:
+        en: '64'
+        uk: '64'
+      label:
+        en: schema migrations — 22.5% of all in the repo
+        uk: міграції схеми — 22,5 % усіх у репо
+leads:
+  metrics:
+    from:
+    - value:
+        en: '486'
+        uk: '486'
+      label:
+        en: public API operations across 426 paths
+        uk: публічних API-операцій на 426 шляхах
+    - value:
+        en: '193'
+        uk: '193'
+      label:
+        en: commits merged · 140 pull requests
+        uk: комітів змерджено · 140 PR
+    - value:
+        en: '110'
+        uk: '110'
+      label:
+        en: Jira tickets closed end to end
+        uk: Jira-тікетів закрито наскрізно
+    - value:
+        en: 9×12
+        uk: 9×12
+      label:
+        en: roles × plans in the permission matrix
+        uk: ролей × планів у матриці прав
+    to:
+    - value:
+        en: 9×12
+        uk: 9×12
+      label:
+        en: roles × plans in the permission matrix we owned, billing included
+        uk: ролей × планів у матриці прав, за яку ми відповідали, разом із білінгом
+    - value:
+        en: '486'
+        uk: '486'
+      label:
+        en: public API operations across 426 paths
+        uk: публічних API-операцій на 426 шляхах
+    - value:
+        en: '110'
+        uk: '110'
+      label:
+        en: Jira tickets closed end to end
+        uk: Jira-тікетів закрито наскрізно
+    - value:
+        en: '193'
+        uk: '193'
+      label:
+        en: commits merged · 140 pull requests
+        uk: комітів змерджено · 140 PR
