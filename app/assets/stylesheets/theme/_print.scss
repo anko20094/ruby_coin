@@ -88,6 +88,7 @@
   .rc-gem,
   .rc-glow,
   .rc-rings,
+  .rc-pagehead .rc-eyebrow,
   .rc-pagehead__gem,
   // Initials in a box carry nothing on paper; a photograph does, and is kept (below).
   .rc-monogram:not(.rc-monogram--photo),
@@ -197,7 +198,7 @@
   .cv-row {
     grid-template-columns: 24pt minmax(0, 1fr) 104pt;
     gap: 10pt;
-    padding: 8pt 0;
+    padding: 5pt 0;
   }
 
   .cv-row__mark {
@@ -205,7 +206,7 @@
     font-size: 12pt;
   }
 
-  .cv-row__title { font-size: 15pt; }
+  .cv-row__title { font-size: 14pt; }
 
   .cv-row__tagline {
     margin-top: 2pt;
@@ -223,7 +224,7 @@
     text-align: right;
   }
 
-  .cv-row__metric-value { font-size: 18pt; }
+  .cv-row__metric-value { font-size: 16pt; }
 
   .cv-row__metric-label {
     margin-top: 2pt;
