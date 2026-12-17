@@ -487,6 +487,10 @@ en:
       menu: Menu
       cv: CV
       cv_title: Curriculum vitae
+      # The address carries the language code; a reader looks for the country's.
+      locales:
+        uk: UA
+        en: EN
     footer:
       journal: Journal
       feed: RSS

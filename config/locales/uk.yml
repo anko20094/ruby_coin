@@ -502,6 +502,10 @@ uk:
       menu: Меню
       cv: CV
       cv_title: Резюме
+      # В адресі код мови, а читач шукає код країни.
+      locales:
+        uk: UA
+        en: EN
     footer:
       journal: Журнал
       feed: RSS

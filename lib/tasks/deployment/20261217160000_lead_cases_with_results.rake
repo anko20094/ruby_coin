@@ -24,7 +24,7 @@ namespace :after_party do
       end
       next if updates.empty?
 
-      kase.update_columns(updates.merge(updated_at: Time.current))
+      kase.update_columns(updates.merge(lock_version: kase.lock_version + 1, updated_at: Time.current))
       fixed << slug
     end
 

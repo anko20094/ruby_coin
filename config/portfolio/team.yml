@@ -7,9 +7,10 @@
 # Keys are case slugs from cases.yml. `person` is an id from people.yml.
 #
 # `solo: true` renders as a statement ("Solo — the studio’s only person on it"), never as an empty team
-# block. Only the miltech and the two myHomeIQ cases are solo — everything else has a named team. `outside:` is the honest note for commercial work: the wider team existed but was
-# the client's, not this studio's. Do not drop it — on those two cases the case page itself
-# already prints its own — "9th of 34 contributors" on leads, "#2 / 14" on intelligence — and the team block must agree with it.
+# block. Only the miltech and the two myHomeIQ cases are solo — everything else has a named team.
+# `outside:` is the honest note for work done inside someone else's team. Do not drop it: each
+# of those case pages prints its own size — "team of seven" on miltech, "9th of 34 contributors"
+# on leads, "#2 / 14" on intelligence — and the team block must agree with it.
 #
 # `did:` is two lines. Not three, not a paragraph. Role + period + two lines is the whole
 # format, and it is what keeps six people on one screen without inflation.
