@@ -74,8 +74,8 @@ people:
       en: "co-founder · tech lead"
       uk: "співзасновник · техлід"
     blurb:
-      en: "Six years of Rails in production. Made the first commit on five of the seven projects here."
-      uk: "Шість років Rails у продакшні. Перший коміт у п’яти з семи проєктів тут — його."
+      en: "Seven years of commercial Rails. Made the first commit on five of the seven projects here."
+      uk: "Сім років комерційної розробки на Rails. Перший коміт у п’яти з семи проєктів тут — його."
     # The one indirection in this file: his CV is the document in cv.yml, which is also
     # what /cv renders. Load it from there rather than duplicating it here.
     cv_file: "cv.yml"
@@ -124,8 +124,8 @@ people:
           title: { en: "Co-founder · product · growth", uk: "Співзасновник · продукт · зростання" }
           place: { en: "Ukraine · remote", uk: "Україна · віддалено" }
           body:
-            en: "Five products, 2.8M+ users between them. The idea, the spec and the roadmap in each one. Clients, how the work is divided, and review. B2B separately."
-            uk: "П’ять продуктів, понад 2,8 млн користувачів разом. Ідея, ТЗ і roadmap у кожному продукті. Клієнти, розподіл задач, рев’ю. Окремо — B2B."
+            en: "Five products, 10M+ users between them. The idea, the spec and the roadmap in each one. Clients, how the work is divided, and review. B2B separately."
+            uk: "П’ять продуктів, понад 10 млн користувачів разом. Ідея, ТЗ і roadmap у кожному продукті. Клієнти, розподіл задач, рев’ю. Окремо — B2B."
           cases: ["dna", "wardybot", "imagemaker", "chatgpt", "rubycoin"]
         - period: { en: "2022–2024", uk: "2022–2024" }
           org: { en: "Developer communities", uk: "IT-спільноти" }

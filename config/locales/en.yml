@@ -33,7 +33,7 @@ en:
       headline_lead: We build Rails products,
       headline_join: then
       headline_mark: run them for years
-      lede_1: "%{count} of them are in this portfolio: Telegram products with more than 2.8M users, and a US proptech platform with eight years of history."
+      lede_1: "%{count} of them are in this portfolio: Telegram products with more than 10M users, and a US proptech platform with eight years of history."
       lede_2: Every figure on every project page is checked against production rather than memory, including the outage that lasted eleven hours.
       work_with_us: Work with us
       see_work: See the projects

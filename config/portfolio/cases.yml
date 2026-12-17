@@ -190,8 +190,8 @@ cases:
           en: "10k+"
           uk: "10 тис.+"
         label:
-          en: "platform customers"
-          uk: "клієнтів платформи"
+          en: "platform customers · 7.7M users in their bots"
+          uk: "клієнтів платформи · 7,7 млн користувачів у їхніх ботах"
       - value:
           en: "~23k"
           uk: "~23 тис."
@@ -312,8 +312,8 @@ cases:
       en: "WardyBot"
       uk: "WardyBot"
     tagline:
-      en: "Moderation, anti-spam and game mechanics for large Telegram chats — 2.1 million users served from a single $24-a-month server."
-      uk: "Модерація, антиспам та ігрові механіки для великих Telegram-чатів — 2,1 мільйона користувачів на одному сервері за $24 на місяць."
+      en: "Moderation, anti-spam and game mechanics for large Telegram chats — 2.4 million users served from a single $24-a-month server."
+      uk: "Модерація, антиспам та ігрові механіки для великих Telegram-чатів — 2,4 мільйона користувачів на одному сервері за $24 на місяць."
     role:
       en: "Tech lead · architect · product owner · devops"
       uk: "Техлід · архітектор · product owner · devops"
@@ -326,11 +326,11 @@ cases:
       - "OpenRouter · OpenAI"
     metrics:
       - value:
-          en: "2.1M"
-          uk: "2,1 млн"
+          en: "2.4M"
+          uk: "2,4 млн"
         label:
-          en: "users across 2,500 chats"
-          uk: "користувачів у 2 500 чатах"
+          en: "users across 2,770 chats"
+          uk: "користувачів у 2 770 чатах"
       - value:
           en: "23M"
           uk: "23 млн"

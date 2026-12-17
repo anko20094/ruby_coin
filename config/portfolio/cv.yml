@@ -1,5 +1,5 @@
 # RubyCoin · the CV — rendered by /cv and by /team/danyil
-# Source of truth: uploads/CV_full_new.pdf (read 2026-08-18).
+# Source of truth: uploads/CV_full_new.pdf (read 2026-08-18); user counts from production on 2026-12-13.
 # `experience[].cases` holds slugs from cases.yml — render them as links to the case pages.
 cv:
   name: "Danyil Shkoropad"
@@ -8,12 +8,12 @@ cv:
     en: "Senior Ruby on Rails Engineer"
     uk: "Senior Ruby on Rails Engineer"
   years:
-    en: "6+ years in production"
-    uk: "6+ років у продакшні"
-  updated: "2026·08·18"
+    en: "7+ years of commercial Rails"
+    uk: "7+ років комерційної розробки на Rails"
+  updated: "2026·12·17"
   summary:
-    en: "Six years of Rails in production. Forty months of them on a US proptech platform — entity resolution, ETL and PostgreSQL over eight years of transaction history. In parallel, five products of my own: 2.8M+ users, architected and led end to end."
-    uk: "Шість років Rails у продакшні. Сорок місяців із них — на американській proptech-платформі: entity resolution, ETL і PostgreSQL на восьми роках історії угод. Паралельно — п’ять власних продуктів: понад 2,8 млн користувачів, спроєктував і вів від початку до кінця."
+    en: "Seven years of commercial Rails. Forty-two months of them on a US proptech platform — entity resolution, ETL and PostgreSQL over eight years of transaction history. In parallel, five products of my own: 10M+ users, architected and led end to end."
+    uk: "Сім років комерційної розробки на Rails. Сорок два місяці з них — на американській proptech-платформі: entity resolution, ETL і PostgreSQL на восьми роках історії угод. Паралельно — п’ять власних продуктів: понад 10 млн користувачів, спроєктував і вів від початку до кінця."
   contact:
     - - "email"
       - "anko20094@gmail.com"
@@ -31,12 +31,28 @@ cv:
     en: "Ukraine · remote"
     uk: "Україна · віддалено"
   languages:
-    en: "Ukrainian native · English B2/C1"
-    uk: "Українська — рідна · англійська — B2/C1"
+    en: "Ukrainian native · English C1"
+    uk: "Українська — рідна · англійська — C1"
   education:
     en: "MSc Computer Science Engineering · Lviv Polytechnic National University · 2021"
     uk: "MSc Computer Science Engineering · Національний університет «Львівська політехніка» · 2021"
   experience:
+    - period: { en: "2026–present", uk: "2026–дотепер" }
+      org:
+        en: "Ukrainian miltech project"
+        uk: "Український miltech-проєкт"
+      title:
+        en: "Lead Rails Engineer"
+        uk: "Провідний Rails-інженер"
+      place:
+        en: "since August 2026"
+        uk: "із серпня 2026"
+      note:
+        en: "An HR system for a defense organization: staffing, personnel and the documents generated from the same data. Rails 8.1, PostgreSQL 17, Vue 3, Kamal."
+        uk: "HR-система для оборонної організації: штат, особовий склад і документи, що формуються з тих самих даних. Rails 8.1, PostgreSQL 17, Vue 3, Kamal."
+      body:
+        en: "Top contributor: <b>290 merged pull requests in four months</b>, the most on the team. Turned a single-unit application into a template any unit can deploy. Cut a heavy page from 2,137 database queries to 8 and a rotation query from 3.9 s to 0.3 s. Built a double-entry property ledger and led two rounds of security fixes."
+        uk: "Найбільший внесок у команді: <b>290 злитих pull request’ів за чотири місяці</b>. Перетворив застосунок одного підрозділу на шаблон, який розгортає будь-який підрозділ. Зменшив важку сторінку з 2 137 запитів до бази до 8, а запит ротацій — з 3,9 до 0,3 с. Побудував облік майна з подвійним записом і провів дві хвилі виправлень безпеки."
     - period: "2022–2026"
       org: "myHomeIQ"
       title:
@@ -46,8 +62,8 @@ cv:
         en: "USA · remote"
         uk: "США · віддалено"
       note:
-        en: "Two services, overlapping: Leads API (Nov 2022 – Oct 2025) and Intelligence API (May 2023 – Feb 2026)."
-        uk: "Два сервіси, що перетинались: Leads API (листоп. 2022 – жовт. 2025) та Intelligence API (трав. 2023 – лют. 2026)."
+        en: "Two services, overlapping: Leads API (Nov 2022 – Oct 2025) and Intelligence API (May 2023 – Apr 2026)."
+        uk: "Два сервіси, що перетинались: Leads API (листоп. 2022 – жовт. 2025) та Intelligence API (трав. 2023 – квіт. 2026)."
       body:
         en: "On <b>Intelligence</b>: #2 of 14 contributors — entity resolution across dozens of dirty sources, the Zebra ETL pipeline, RANGE partitioning and read/write splitting in production traffic. On <b>Leads</b>: owned Stripe billing and access control on an eight-year, 486-operation API, plus both sides of the integration between the two services."
         uk: "На <b>Intelligence</b>: #2 з 14 контриб’юторів — entity resolution по десятках брудних джерел, ETL-пайплайн Zebra, RANGE-партиціювання й розведення читання/запису в робочому трафіку. На <b>Leads</b>: відповідав за білінг Stripe і контроль доступу на восьмирічному API з 486 операцій, плюс обидві сторони інтеграції між сервісами."
@@ -68,8 +84,8 @@ cv:
         en: "Five products, all still running: DNA, WardyBot, ChatGPT Bot, ImageMaker, RubyCoin."
         uk: "П’ять продуктів, усі досі працюють: DNA, WardyBot, ChatGPT Bot, ImageMaker, RubyCoin."
       body:
-        en: "Architecture, product, hiring and production for all five — 2.8M+ users combined, 10,000+ customers on DNA, 15,000 paid orders on the AI bot. I made the first commit on each and own the deploys."
-        uk: "Архітектура, продукт, найм і продакшн у всіх п’яти — понад 2,8 млн користувачів разом, 10 000+ клієнтів у DNA, 15 000 оплат в AI-боті. Перший коміт у кожному — мій, деплої теж."
+        en: "Architecture, product, hiring and production for all five — 10M+ users combined, 10,000+ customers on DNA, 15,000 paid orders on the AI bot. I made the first commit on each and own the deploys. DNA runs about 180,000 background jobs a day with 0.06% failing; one production query went from 33.5 s to 3.6 s, and CI from 18 minutes to 7."
+        uk: "Архітектура, продукт, найм і продакшн у всіх п’яти — понад 10 млн користувачів разом, 10 000+ клієнтів у DNA, 15 000 оплат в AI-боті. Перший коміт у кожному — мій, деплої теж. DNA виконує близько 180 000 фонових задач на добу, з них 0,06% з помилкою; один запит у продакшні прискорено з 33,5 до 3,6 с, а CI — з 18 до 7 хвилин."
       cases:
         - "dna"
         - "wardybot"

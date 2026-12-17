@@ -52,6 +52,19 @@ describe 'Profile CV blocks', type: :component do # rubocop:disable RSpec/Descri
       expect(page.all('a.pf-contact__value[rel="noreferrer"]').size).to eq(cv.contact_rows.size)
     end
 
+    it 'marks a label that is already the address, so print does not repeat it as a URL' do
+      contact = [
+        %w[github github.com/someone https://github.com/someone],
+        %w[telegram @someone https://t.me/someone],
+        ['site', 'Someone Inc.', 'https://someone.example']
+      ]
+      render_inline(described_class.new(profile: Person::CV.new('contact' => contact)))
+
+      expect(page).to have_css('a.pf-contact__value--address', text: 'github.com/someone')
+      expect(page).to have_css('a.pf-contact__value--address', text: '@someone')
+      expect(page).to have_css('a.pf-contact__value:not(.pf-contact__value--address)', text: 'Someone Inc.')
+    end
+
     it 'draws no frame around nothing' do
       render_inline(described_class.new(profile: Person::CV.new({})))
 

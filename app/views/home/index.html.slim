@@ -48,44 +48,6 @@
           dt.hm-figure__label= t('home.index.figures.entries', count: @entries_count)
           dd.hm-figure__value.rc-figure data-controller="count-up"= @entries_count
 
-  / The journal: the featured entry (or simply the newest) as a dark panel, the next few beside it.
-  - if @latest.present?
-    section.hm-journal.rc-band.rc-section
-      .rc-wrap
-        .rc-sechead data-reveal=""
-          div
-            h2.rc-sechead__title
-              = "#{t('home.index.journal_lead')} "
-              span.rc-mark= t('home.index.journal_mark')
-            p.rc-sechead__lede= t('journal.index.lede')
-          = link_to journal_path, class: 'rc-more' do
-            = t('home.index.all_entries', entries: t('journal.index.entries', count: @entries_count))
-            span aria-hidden="true" →
-
-        .hm-journal__grid
-          = link_to post_path(@latest), class: 'hm-lead rc-panel', data: { reveal: '', glow_follow: '' } do
-            .hm-lead__top
-              - if @latest.recent?
-                span.hm-lead__new= t('home.index.new_entry')
-              span.hm-lead__meta= [@latest.created_at.strftime('%Y·%m·%d'), journal_byline(@latest, tags: false)].compact_blank.join(' · ')
-            .hm-lead__body
-              .hm-lead__cover
-                = render PostCoverComponent.new(post: @latest, version: :medium, uid: 'home-latest')
-              h3.hm-lead__title= @latest.title
-              .hm-lead__tags
-                - @latest.tags.first(3).each do |tag|
-                  span.hm-lead__tag= "##{tag.title}"
-              span.hm-lead__more
-                = "#{t('home.index.read_full')} "
-                span aria-hidden="true" →
-
-          - if @more_posts.any?
-            .hm-journal__list data-reveal=""
-              - @more_posts.each do |post|
-                = link_to post_path(post), class: 'hm-entry' do
-                  span.hm-entry__date= post.created_at.strftime('%Y·%m·%d')
-                  h3.hm-entry__title= post.title
-
   / The portfolio: the first cases as full panels in their own shade of the stone, the figure
   / /work closes on leading each one; the rest of the portfolio follows as small tiles.
   - if @cases.any?
@@ -138,6 +100,45 @@
                   p.hm-mini__caption= rich(headline[:label], links: false)
                 h3.hm-mini__title= rich(kase.title, links: false)
                 p.hm-mini__meta= "#{kase.sector} · #{kase.year}"
+
+  / The journal: the featured entry (or simply the newest) as a dark panel, the next few beside it.
+  - if @latest.present?
+    section.hm-journal.rc-band.rc-section
+      .rc-wrap
+        .rc-sechead data-reveal=""
+          div
+            h2.rc-sechead__title
+              = "#{t('home.index.journal_lead')} "
+              span.rc-mark= t('home.index.journal_mark')
+            p.rc-sechead__lede= t('journal.index.lede')
+          = link_to journal_path, class: 'rc-more' do
+            = t('home.index.all_entries', entries: t('journal.index.entries', count: @entries_count))
+            span aria-hidden="true" →
+
+        .hm-journal__grid
+          = link_to post_path(@latest), class: 'hm-lead rc-panel', data: { reveal: '', glow_follow: '' } do
+            .hm-lead__top
+              - if @latest.recent?
+                span.hm-lead__new= t('home.index.new_entry')
+              span.hm-lead__meta= [home_entry_date(@latest), journal_byline(@latest, tags: false)].compact_blank.join(' · ')
+            .hm-lead__body
+              .hm-lead__cover
+                = render PostCoverComponent.new(post: @latest, version: :medium, uid: 'home-latest')
+              h3.hm-lead__title= @latest.title
+              .hm-lead__tags
+                - @latest.tags.first(3).each do |tag|
+                  span.hm-lead__tag= "##{tag.title}"
+              span.hm-lead__more
+                = "#{t('home.index.read_full')} "
+                span aria-hidden="true" →
+
+          - if @more_posts.any?
+            .hm-journal__list data-reveal=""
+              - @more_posts.each do |post|
+                = link_to post_path(post), class: 'hm-entry' do
+                  - if (date = home_entry_date(post))
+                    span.hm-entry__date= date
+                  h3.hm-entry__title= post.title
 
   / The third surface showing the roster, after /studio and /team, and it reads the same file
   / as both — a new person is one YAML entry, not three edits.
